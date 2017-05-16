@@ -21,7 +21,7 @@ This Document discribes Dataformat and API to be used with the elastic search da
 |provider | name of data provider                                           |
 |station  | name of messurement station                                     |
 |location | location as object representation lat and lon explicitly named  |
-|height(optional) | height in meter above                                   |
+|height(optional) | height in meter above sealevel                          |
 |doc_type_spec | All doctype specific values                                |
 
 
