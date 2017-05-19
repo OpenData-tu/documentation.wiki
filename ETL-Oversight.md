@@ -1,10 +1,6 @@
 // Revision Protocol
 
-//
-
 // May 12th - Initially created by Paul Wille and Andres
-
-//
 
 //====================================================
 
