@@ -1,3 +1,9 @@
+# Revision Protocol
+#
+# May 05th - Initially created by Paul Wille
+#
+====================================================
+
 ## Usecase / System, that we want to implement
 
 We agreed, that we want to look at Berlin as our main target to gather data for. This includes collecting data from Germany/Europe/The World, if it is granular enough to contain Berlin as a datapoint. 
