@@ -57,36 +57,47 @@ This combination of features means that Kafka consumers are very cheap—they ca
 The partitions in the log serve several purposes. First, they allow the log to scale beyond a size that will fit on a single server. Each individual partition must fit on the servers that host it, but a topic may have many partitions so it can handle an arbitrary amount of data. Second they act as the unit of parallelism—more on that in a bit.
 
 ### Create a local kafka instance
-[Kafka Quickstart](https://kafka.apache.org/quickstart)
+**1.**[Kafka Quickstart](https://kafka.apache.org/quickstart)
 
 Download and untar the downloaded kafka folder and navigate to the bin folder. Start zookeeper first and thereafter the kafka instance.
 
-Start zookeeper
+**Start zookeeper**
 
     zookeeper/bin/zookeeper-server-start.sh config/zookeeper.properties
 
-Start kafka
+**Start kafka**
 
     kafka/bin/kafka-server-start.sh config/server.properties
 
+**2.**[Use the spotify docker for kafka](https://github.com/spotify/docker-kafka)
+
+**Start zookeeper and kafka**
+    docker run -p 2181:2181 -p 9092:9092 --env ADVERTISED_HOST=`docker-machine ip \`docker-machine active\`` --env ADVERTISED_PORT=9092 spotify/kafka
+
+**Start a producer and send messages**
+    export KAFKA=`docker-machine ip \`docker-machine active\``:9092 kafka-console-producer.sh --broker-list $KAFKA --topic test
+
+**Start a consumer and read messages**
+    export ZOOKEEPER=`docker-machine ip \`docker-machine active\``:2181 kafka-console-consumer.sh --zookeeper $ZOOKEEPER --topic test
+
 ### Start using kafka in the console
 
-List all topics
+**List all topics**
 
     /bin/kafka-topics.sh --zookeeper {zookeeper ip}:{zookeeper port} --list
     /bin/kafka-topics.sh --zookeeper 54.93.86.196:2181 --list
 
-Create a topic
+**Create a topic**
 
     /bin/kafka-topics.sh --create --zookeeper {zookeeper ip}:{zookeeper port} --replication-factor N --partitions N --topic topicName
     /bin/kafka-topics.sh --create --zookeeper 54.93.86.196:2181 --replication-factor 1 --partitions 1 --topic testTopic
 
-Start a producer and create messages
+**Start a producer and create messages**
 
     /bin/kafka-console-producer.sh --broker-list {kafka-server ip}:{kafka port} --topic topicName
     /bin/kafka-console-producer.sh --broker-list 54.93.86.196:9092 --topic testTopic
 
-Start a consumer and read all messages of a topic
+**Start a consumer and read all messages of a topic**
 
     /bin/kafka-console-consumer.sh --zookeeper {zookeeper ip}:{zookeeper port} --topic topicName [--from-beginning]
     /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic --from-beginning
