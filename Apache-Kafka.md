@@ -72,12 +72,15 @@ Download and untar the downloaded kafka folder and navigate to the bin folder. S
 **2.**[Use the spotify docker for kafka](https://github.com/spotify/docker-kafka)
 
 **Start zookeeper and kafka**
+
     docker run -p 2181:2181 -p 9092:9092 --env ADVERTISED_HOST=`docker-machine ip \`docker-machine active\`` --env ADVERTISED_PORT=9092 spotify/kafka
 
 **Start a producer and send messages**
+
     export KAFKA=`docker-machine ip \`docker-machine active\``:9092 kafka-console-producer.sh --broker-list $KAFKA --topic test
 
 **Start a consumer and read messages**
+
     export ZOOKEEPER=`docker-machine ip \`docker-machine active\``:2181 kafka-console-consumer.sh --zookeeper $ZOOKEEPER --topic test
 
 ### Start using kafka in the console
