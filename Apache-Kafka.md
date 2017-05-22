@@ -59,7 +59,7 @@ The partitions in the log serve several purposes. First, they allow the log to s
 ### How to reach AWS instance
 To connect to Kafka and Zookeeper from a different machine, you must open ports **9092** and **2181** for remote access. On an AWS hosted Kafka instance enter the EC2 Dashboard. Go to Network & Security and to Security Groups. Here pick the Security Group assigned to the EC2 instance running Kafka. In the Inbound tab check for the open ports and allowed source IP addresses. Add the ports **9092** and **2181** if necessary.
 
-Using the console
+### Using the console
 
 Untar the downloaded kafka folder and navigate to the bin folder. 
 
@@ -83,3 +83,7 @@ Start a consumer and read all messages of a topic
     /bin/kafka-console-consumer.sh --zookeeper {zookeeper ip}:{zookeeper port} --topic topicName [--from-beginning]
     /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic --from-beginning
     /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic 
+
+### Using the java API
+
+*TODO*
