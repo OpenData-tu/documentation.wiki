@@ -26,6 +26,8 @@ Finally, note the two port numbers after each server name: " 2888" and "3888". P
 ## Apache Kafka
 For more detailed information go to [Apache Kafka](https://kafka.apache.org/intro) or [Kafka Benchmark](https://engineering.linkedin.com/kafka/benchmarking-apache-kafka-2-million-writes-second-three-cheap-machines)
 
+Download at: https://www.apache.org/dyn/closer.cgi?path=/kafka/0.10.2.1/kafka-0.10.2.1-src.tgz
+
 Apache Kafka is a distributed streaming platform. The project aims to provide a unified, high-throughput, low-latency platform for handling real-time data feeds. Its storage layer is essentially a "massively scalable pub/sub message queue architected as a distributed transaction log, making it highly valuable for enterprise infrastructures to process streaming data. Additionally, Kafka connects to external systems (for data import/export) via Kafka Connect and provides Kafka Streams, a Java stream processing library.
 
 * It lets you publish and subscribe to streams of records. In this respect it is similar to a message queue or enterprise messaging system.
@@ -54,5 +56,30 @@ This combination of features means that Kafka consumers are very cheap—they ca
 
 The partitions in the log serve several purposes. First, they allow the log to scale beyond a size that will fit on a single server. Each individual partition must fit on the servers that host it, but a topic may have many partitions so it can handle an arbitrary amount of data. Second they act as the unit of parallelism—more on that in a bit.
 
-### How to reach
+### How to reach AWS instance
 To connect to Kafka and Zookeeper from a different machine, you must open ports **9092** and **2181** for remote access. On an AWS hosted Kafka instance enter the EC2 Dashboard. Go to Network & Security and to Security Groups. Here pick the Security Group assigned to the EC2 instance running Kafka. In the Inbound tab check for the open ports and allowed source IP addresses. Add the ports **9092** and **2181** if necessary.
+
+Using the console
+
+Untar the downloaded kafka folder and navigate to the bin folder. 
+
+List all topics
+
+    /bin/kafka-topics.sh --zookeeper {zookeeper ip}:{zookeeper port} --list
+    /bin/kafka-topics.sh --zookeeper 54.93.86.196:2181 --list
+
+Create a topic
+
+    /bin/kafka-topics.sh --create --zookeeper {zookeeper ip}:{zookeeper port} --replication-factor N --partitions N --topic topicName
+    /bin/kafka-topics.sh --create --zookeeper 54.93.86.196:2181 --replication-factor 1 --partitions 1 --topic testTopic
+
+Start a producer and create messages
+
+    /bin/kafka-console-producer.sh --broker-list {kafka-server ip}:{kafka port} --topic topicName
+    /bin/kafka-console-producer.sh --broker-list 54.93.86.196:9092 --topic testTopic
+
+Start a consumer and read all messages of a topic
+
+    /bin/kafka-console-consumer.sh --zookeeper {zookeeper ip}:{zookeeper port} --topic topicName [--from-beginning]
+    /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic --from-beginning
+    /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic 
