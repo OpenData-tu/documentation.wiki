@@ -56,12 +56,20 @@ This combination of features means that Kafka consumers are very cheap—they ca
 
 The partitions in the log serve several purposes. First, they allow the log to scale beyond a size that will fit on a single server. Each individual partition must fit on the servers that host it, but a topic may have many partitions so it can handle an arbitrary amount of data. Second they act as the unit of parallelism—more on that in a bit.
 
-### How to reach AWS instance
-To connect to Kafka and Zookeeper from a different machine, you must open ports **9092** and **2181** for remote access. On an AWS hosted Kafka instance enter the EC2 Dashboard. Go to Network & Security and to Security Groups. Here pick the Security Group assigned to the EC2 instance running Kafka. In the Inbound tab check for the open ports and allowed source IP addresses. Add the ports **9092** and **2181** if necessary.
+### Create a local kafka instance
+[Kafka Quickstart](https://kafka.apache.org/quickstart)
 
-### Using the console
+Download and untar the downloaded kafka folder and navigate to the bin folder. Start zookeeper first and thereafter the kafka instance.
 
-Untar the downloaded kafka folder and navigate to the bin folder. 
+Start zookeeper
+
+    zookeeper/bin/zookeeper-server-start.sh config/zookeeper.properties
+
+Start kafka
+
+    kafka/bin/kafka-server-start.sh config/server.properties
+
+### Start using kafka in the console
 
 List all topics
 
@@ -84,6 +92,9 @@ Start a consumer and read all messages of a topic
     /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic --from-beginning
     /bin/kafka-console-consumer.sh --zookeeper 54.93.86.196:2181 --topic testTopic 
 
-### Using the java API
+### Using the Java API
 
-*TODO*
+**TODO**
+
+### How make kafka on AWS reachable
+To connect to Kafka and Zookeeper from a different machine, you must open ports **9092** and **2181** for remote access. On an AWS hosted Kafka instance enter the EC2 Dashboard. Go to Network & Security and to Security Groups. Here pick the Security Group assigned to the EC2 instance running Kafka. In the Inbound tab check for the open ports and allowed source IP addresses. Add the ports **9092** and **2181** if necessary.
