@@ -78,33 +78,6 @@ If sufficient, `hh:mm:ss.fff` does not need to be supplied.
 
 If nessecary `JJJJ-MM-DDThh:mm:ss.fff+02:00` can be used, to supply time from a different timezone. This example safes the time MESZ-Summertime. It is internaly converted to UTC.
 
-##  4. Doctypes
-### 4.1. Wheather
-#### 4.1.1. Rain
-
-1. Doctype: rain
-2. Unit: mm/m^2
-3. Example:
-
-```
-TODO: Rework Example
-```
-
-Saving a unit of rain from the german weather service
-```JSON
-/de_dwd/rain
-{  
-  "provider":         "GermanWhetherService",
-  "station":          "Hamburg Unterdorf 1d",  
-  "timestamp":        "2017-05-10T10:56:21.511",
-  "timestamp_data":   "2017-05-10T3:48:01.500",
-  "location": { 
-    "lat":     40.722,
-    "lon":    -73.989
-  },
-  "value": 138
-}
-```
 
 # Obsolet for now:
 
@@ -137,7 +110,33 @@ Saving a unit of rain from the german weather service
   }
 }
 ```
+##  4. Doctypes
+### 4.1. Wheather
+#### 4.1.1. Rain
 
+1. Doctype: rain
+2. Unit: mm/m^2
+3. Example:
+
+```
+TODO: Rework Example
+```
+
+Saving a unit of rain from the german weather service
+```JSON
+/de_dwd/rain
+{  
+  "provider":         "GermanWhetherService",
+  "station":          "Hamburg Unterdorf 1d",  
+  "timestamp":        "2017-05-10T10:56:21.511",
+  "timestamp_data":   "2017-05-10T3:48:01.500",
+  "location": { 
+    "lat":     40.722,
+    "lon":    -73.989
+  },
+  "value": 138
+}
+```
 
 #### Example:
 ```JSON
