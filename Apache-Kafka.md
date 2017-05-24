@@ -116,12 +116,16 @@ To connect to Kafka and Zookeeper from a different machine, you must open ports 
 ### Change of config files
 
 In /kafka/config/server.properties add or edit the entry about **listeners** to *listeners=PLAINTEXT://:9092*. Second possibility is to declare a specific IP-address for example listeners=PLAINTEXT://host IP:9092. In case Zookeeper is running on a different machine you have to edit the **zookeeper.connect** entry to 
+
      zookeeper.connect=zookeeper-ip:2181
 
 In the Zookeeper folder go to /zookeeper/conf/zoo.cfg. The following entry gives you the port where the clients have to connect. The default value of 2181 should work best.
+
     # the port at which the clients will connect
     clientPort=2181
+
 Further comment out the following line using a **#** to eliminate the restriction to localhost clients!
+
     #clientPortAddress=localhost
 
 Using this configuration you will be able to access your kafka service from a different machine and IP than localhost.
