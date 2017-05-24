@@ -44,15 +44,15 @@ Tier 2 fields contain the actual data, which is a array
     "lat":     40.722,
     "lon":    -73.989
   },
-  "license": "Apache 2.0"
-  sensors: [
+  "license": "Apache 2.0",
+  "sensors": [
     {
       "sensor": "SuperDuperUVSensor",
       "observation_type": "uv-index",
       "observation_value": "5"
     },
     {
-      ...
+      "..."
     }
   ]
 }
