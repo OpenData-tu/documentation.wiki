@@ -1,10 +1,9 @@
-```
-# Revision Protocol
-#
-# May 05th - Initially created by Paul Wille
-#
-# ====================================================
-```
+Version 0.2
+
+|Date|Name|Changes| 
+|----|-----|---|
+| 2017-05-05 |Paul Wille | initial Version 0.1
+| 2017-05-19 |Paul Wille | ... 0.2
 
 ## Usecase / System, that we want to implement
 
