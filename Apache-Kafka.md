@@ -38,8 +38,34 @@ It gets used for two broad classes of application:
 * Building real-time streaming data pipelines that reliably get data between systems or applications
 * Building real-time streaming applications that transform or react to the streams of data
 
+### Definitions and components
+
+##### Topics
+A stream of messages belonging to a particular category is called a topic. Data is stored in topics. Topics are split into partitions. For each topic, Kafka keeps a mini-mum of one partition. Each such partition contains messages in an immutable ordered sequence. A partition is implemented as a set of segment files of equal sizes.
+
+##### Partition
+Topics may have many partitions, so it can handle an arbitrary amount of data.
+
+##### Partition offset
+Each partitioned message has a unique sequence id called as "offset".
+
+##### Replicas of partition
+Replicas are nothing but "backups" of a partition. Replicas are never read or write data. They are used to prevent data loss.
+
+##### Brokers
+Brokers are simple system responsible for maintaining the published data. Each broker may have zero or more partitions per topic. Assume, if there are N partitions in a topic and N number of brokers, each broker will have one partition. Assume if there are N partitions in a topic and more than N brokers (n + m), the first N broker will have one partition and the next M broker will not have any partition for that particular topic. Assume if there are N partitions in a topic and less than N brokers (n-m), each broker will have one or more partition sharing among them. This scenario is not recommended due to unequal load distribution among the broker.
+
+##### Kafla Cluster
+Kafka’s having more than one broker are called as Kafka cluster. A Kafka cluster can be expanded without downtime. These clusters are used to manage the persistence and replication of message data.
+
+##### Producers
+Producers are the publisher of messages to one or more Kafka topics. Producers send data to Kafka brokers. Every time a producer pub-lishes a message to a broker, the broker simply appends the message to the last segment file. Actually, the message will be appended to a partition. Producer can also send messages to a partition of their choice.
+
+##### Consumers
+Consumers read data from brokers. Consumers subscribes to one or more topics and consume published messages by pulling data from the brokers.
+
 ### Topics and Logs
-Let's first dive into the core abstraction Kafka provides for a stream of records—the topic. A topic is a category or feed name to which records are published. Topics in Kafka are always multi-subscriber; that is, a topic can have zero, one, or many consumers that subscribe to the data written to it.
+Let's first dive into the core abstraction Kafka provides for a stream of records — the topic. A topic is a category or feed name to which records are published. Topics in Kafka are always multi-subscriber; that is, a topic can have zero, one, or many consumers that subscribe to the data written to it.
 For each topic, the Kafka cluster maintains a partitioned log that looks like this:
 
 ![Anatomy of Topics](https://kafka.apache.org/0102/images/log_anatomy.png)
