@@ -1,3 +1,11 @@
+Version 0.2
+
+|Date|Name|Changes| 
+|----|-----|---|
+| 2017-05-20 |Oliver Bruski | initial Version 0.1
+| 2017-05-28 |Oliver Bruski |added definitions of components + some general description 0.2
+
+
 ## Apache Zookeeper
 ZooKeeper is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services. All of these kinds of services are used in some form or another by distributed applications. ZooKeeper aims at distilling the essence of these different services into a very simple interface to a centralized coordination service. The service itself is distributed and highly reliable. Consensus, group management, and presence protocols will be implemented by the service so that the applications do not need to implement them on their own. For more go to [Apache Zookeeper](https://cwiki.apache.org/confluence/display/ZOOKEEPER/Index).
 ### Run a replicated Zookeeper Quorum
