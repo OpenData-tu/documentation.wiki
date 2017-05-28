@@ -8,7 +8,7 @@
 
 We are looking for an additional layer of security and fault-tolerance. We need a publish-subscribe system so that we have the possibility to control the load on our database. Further we want a component that takes away the necessity to manage data flow in the code of the importing workers and writing workers.
 
-# Framework Requirements
+# Queue Requirements
 1. Open source or at the very least an open license is required.
    * Active community
 1. Distributed characteristics of the system
