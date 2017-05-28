@@ -1,9 +1,7 @@
-Version 0.2
-
-|Date|Name|Changes| 
-|----|-----|---|
-| 2017-05-20 |Oliver Bruski | initial Version 0.1
-| 2017-05-28 |Oliver Bruski |added definitions of components + some general description 0.2
+|Version|Date|Name|Changes| 
+|---|----|-----|---|
+|0.1| 2017-05-20 |Oliver Bruski |Initial Version
+|0.2| 2017-05-28 |Oliver Bruski |added definitions of components + some general description
 
 
 ## Apache Zookeeper
