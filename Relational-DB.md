@@ -13,10 +13,22 @@ We decided to habe a separate system component to manage the metadata of data-so
 This system has two main purposes: 
 * The user registering and describing a datasources that is going to be imported
 * Providing (static) **metadata information** to datasources to the system and **supplying validation information** for the importing pipeline
+* Enabling visitors or users, that want to use the data that exists (and not import new data), to see the listed resources our system contains
 
 
 ### Enable validation for the importing/ETL-process
-While designing the ETL-importing pipeline we had the problem, that the validation of data-fragments (JSON documents) that are prepared and processed for insertion must be validated previously. 
+While designing the ETL-importing pipeline we had the problem, that the validation of data-fragments (JSON documents) that are prepared and processed for insertion must be validated previously. That task is logically linked to the data storage component and not the importing process itself as 
+
+* the ETL-framework should not validate its own outcome (as it or its creator are biased)
+* the database should asure, that it is not importing corrupted data-fragments that will break queries etc.
+
+Therefore we initially decided to have a insertion gateway running independetly, that listens to a queue for readily processed data calidates it and inserts it into the database. We discovered some disadvantages with that solution
+
+* The ETL-pipeline would need another distinct worker, that is deployed and running independently. Meaning, that it has to be part of the CD-process, which seemed like an overhead
+* It would still have to be connected to the workers of the ETL-process of _the same source_, which means a weel defined and stable communication channel would have to be provided aswell. 
+* Error handling via the communication channel would be spread over two actual independent components, therefore couple them too tight.
+
+
 
 ### Register Sources
 To each datasource there is important information and metadata that must be known before importing the datasource and that is static. Therefore we chose not to manage it in the same database as the saved extraced and transformed datapoints of the sensor-data-sources, but have a separate system. With this we can tweak the data-storage component for providing and fullfilling its main tasks (<<<< reference to storage requirements >>>>>) and do not mix up meta-information and actual sensordata in one place.
