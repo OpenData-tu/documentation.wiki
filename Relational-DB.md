@@ -24,10 +24,17 @@ While designing the ETL-importing pipeline we had the problem, that the validati
 
 Therefore we initially decided to have a insertion gateway running independetly, that listens to a queue for readily processed data calidates it and inserts it into the database. We discovered some disadvantages with that solution
 
-* The ETL-pipeline would need another distinct worker, that is deployed and running independently. Meaning, that it has to be part of the CD-process, which seemed like an overhead
+* The ETL-pipeline would need another distinct worker, that is deployed and running independently. Meaning, that it has to be part of the CD-process, which seemed like an overhead, as they would also have to be managed with regards to scaling and for many databases there are components that manage the insertion process (also equiped with hooks that can listen to a queue, e.g. elastic filebeat for ElasticSearch)
 * It would still have to be connected to the workers of the ETL-process of _the same source_, which means a weel defined and stable communication channel would have to be provided aswell. 
 * Error handling via the communication channel would be spread over two actual independent components, therefore couple them too tight.
 
+Having this in mind we came up with the idea of a seperate relational database and an associated system, that administers the datasources that have been (or still are) imported to our system, that also is responsible for providing the validation criteria, i.e. the format for data-fragments for the ETL-process.
+
+With a solution like this we achieve having a concrete description of a datasource that is accurately enough to provide validation information. This validation can then be integrated in the ETL-process (which we actually wanted to prevent), as the comparison for what is valid and what is not is still coming from an external component and is not integrated as such in the ETL-process. This will be achieved by providing an API within this system, that returnes a document capable for comparing and validating a processed JSON-document. We will most likely use _JSONT_ that describes JSON templates of a certain format, equivalent to an xlst validation for xml-documents.
+
+<<<<< TODO add reasons >>>>>
+
+<<<<< TODO why relational >>>>>
 
 
 ### Register Sources
