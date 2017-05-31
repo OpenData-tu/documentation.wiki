@@ -14,26 +14,44 @@ There are three ways of requesting data from the database. Common to all reqests
 ### 2.1. Via simple GET Request
 Simple means really simple.
 
-schema:
+#### schema:
 ```
 GET /{provider}/{type}/filter?{query_parameters}
 ```
 
-provider:
+#### provider:
 describes the data source
 type:
 Describes one single type of data, like temperature. Use all, to get all data from each device
 
-query parameter:
+#### query parameter:
 
 |Name|Type|Sample|Description|
 |-------|----|---|---|
 | from | string|2016-05-01 | data from which time on
-| till | string|2016-05-20 | data until what time
+| to | string|2016-05-20 | data until what time
 |location|string|52.427764, 13.529493| location in lat, long
 |radius|int|5| radius in m|
 
+#### Response
+Array of full data-set fitting those parameters.
 
 ### 2.2. Via POST Request
-The POST request allows predefined requests 
+The POST request allows predefined parameters send in the body.
+```
+POST /search
+```
+```JSON
+{
+ "provider": ["index1", "index2"],
+ "types": ["rain", "temperature"],
+ "range": {"from":"2016-05-01","to":"2016-05-20"},
+ "filter": { ... },
+ "agg": { ... },
+ ...
+
+}
+```
+
 ### 2.3. Via Elasticsearch POST Request
+Allows actual Elasticsearch requests. It's basically an interface to the full Elasticseach power without allowing the user to break anything.
