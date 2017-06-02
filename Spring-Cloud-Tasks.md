@@ -12,6 +12,19 @@ The DeployerPartitionHandler. When working in a cloud environment, this Partitio
 
 For the best option for a modern batch platform, you really need to look into some from of platform first and that begins at the Cloud Foundry/Kubernetes/Mesos/YARN layer. Without that, you end up building a large part of the infrastructure yourself. That is why Spring XD evolved into Spring Cloud Data Flow. The added complexity that lived in the containers of Spring XD is removed by requiring a modern platform to run on (since they all handle those guarantees themselves). Without that piece, you're going to spend a lot of time managing the deployment and orchestration of applications that most modern platforms handle for you.
 
-From there, the choice becomes pretty easy IMHO with Spring Cloud Task for simple tasks, Spring Batch for batch jobs, and Spring Cloud Data Flow for orchestration.
+From there, the choice becomes pretty easy IMHO with Spring Cloud Task for simple tasks, Spring Batch for batch jobs, and Spring Cloud Data Flow for orchestration. [1]
+
+## Tutorials, Walk-throughs, etc.
+
+* [Getting Started with Stream Processing with Spring Cloud Data Flow](http://www.baeldung.com/spring-cloud-data-flow-stream-processing)
+* [Batch Processing with Spring Cloud Data Flow](http://www.baeldung.com/spring-cloud-data-flow-batch-processing)
+
+## Starting jobs
+
+There are a couple of ways you could launch Tasks in Spring Cloud Data Flow. Both the example are referred to a Streaming processing as the Batch processing is better for short lived, on demand service:
+
+- Launch it using TriggerTask; with this you could either choose to launch it with fixedDelay or via a cron expression. See this example in the official documentation: http://docs.spring.io/spring-cloud-dataflow/docs/1.0.0.BUILD-SNAPSHOT/reference/htmlsingle/#_triggertask
+
+- Launch it via an event source in a streaming pipeline. The event source could have a Poller with a fixedDelay or a cron expression. Check out our article for an example:  http://www.baeldung.com/spring-cloud-data-flow-stream-processing
 
 [1] https://stackoverflow.com/questions/38448411/how-to-dynamic-deploy-for-standalone-spring-batch-using-spring-cloud-task
