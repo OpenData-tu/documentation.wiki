@@ -7,7 +7,7 @@
 
 
 
-According to the [established criteria](Comparison-of-Viable-Data-Import-Frameworks.md) for data import frameworks. In this document we want to compare a couple of existing frameworks on top of which we can build our own framework. Functional and non-functional aspects of the frameworks are considered here.
+According to the [established criteria](Comparison-of-Viable-Data-Import-Frameworks) for data import frameworks. In this document we want to compare a couple of existing frameworks on top of which we can build our own framework. Functional and non-functional aspects of the frameworks are considered here.
 
 # Spring Batch
 1. Reusable architecture framework
