@@ -1,8 +1,8 @@
 Version 0.1
 
-|Date|Name|Changes| 
-|----|-----|---|
-| 2017-05-29 |Nico Tasche | initial Version 0.1
+|Version|Date|Modified by|Summary of changes|
+|-------|----|-----------|------------------|
+| 0.1 | 2017-05-29 |Nico Tasche | Initial version
 
 # Architecture of Database backend
 ## Introduction
@@ -23,7 +23,7 @@ The NoSQL database serves as a data lake and holds all the collected data
 #### Requirements
 - scale-able in the range of petabyte in size
 - hundred of thousands of requests per minute
-- high availablility 
+- high availablility
 - partition tolerance
 - immediate consistency is NOT necessary
 #### Chosen Database
