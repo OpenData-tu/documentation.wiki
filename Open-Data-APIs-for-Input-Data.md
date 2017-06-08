@@ -51,7 +51,7 @@ Tier 2 fields contain the actual data, which is a array
     {
       "sensor": "SuperDuperUVSensor",
       "observation_type": "uv-index",
-      "observation_value": "5"
+      "observation_value": 5
     },
     {
       "..."
