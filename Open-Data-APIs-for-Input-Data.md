@@ -40,8 +40,8 @@ Tier 2 fields contain the actual data, which is a array
 {
   "source_id":         "GermanWhetherService",
   "device":          "Hamburg Unterdorf 1d",  
-  "timestamp":        "2017-05-10T10:56:21.511",
-  "timestamp_data":   "2017-05-10T3:48:01.500",
+  "timestamp":        "2017-05-10T10:56:21.511Z",
+  "timestamp_data":   "2017-05-10T03:48:01.500Z",
   "location": {
     "lat":     40.722,
     "lon":    -73.989
