@@ -2,6 +2,7 @@
 
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
+| pre0.3  | 2017-06-06 | Nico Tasche | already revised version of the example, rest is following next week, after my seminar presentation
 | 0.2a  | 2017-05-29 | Andres Ardila | Added comments/suggestions + minor formatting & spelling fixes to original text
 | 0.2   | 2017-05-24 |Nico Tasche | started describing datamodel for worker service  output 0.2
 | 0.1   | 2017-05-16 |Nico Tasche | initial Version
@@ -23,7 +24,7 @@ Tier 1 fields are necessary for each entry in the database.
 |`source_id`   | country code + name of data provider
 |`device`   | name for the device, for example name of a weather station
 |`timestamp`| time when data has been saved in this database                  |
-|`timestamp_data`| timestamp from datasource on when the measurement has been taken place
+|`timestamp_record`| timestamp from datasource on when the measurement has been taken place
 |`location`| location as object representation lat and lon explicitly named  |
 |`license`| license is mandatory, even when it is empty, ore unknown  |
 
@@ -33,31 +34,33 @@ Tier 2 fields contain the actual data, which is a array
 |Field|Value|
 |----     |---                                                              |
 |`sensor`    | Sensors may be physical devices, computational methods, a laboratory setup
-|`observation_type` | describes an observation type: like rain, UV-index, etc. |
 |`observation_value` | value |
 |optional types| any kind of optional type like sensor quality etc. Optional types must be consistent across all data points for one data source a is defined in the meta data database|
 ```JSON
+Sample with Luftdate.info
 {
-  "source_id":         "GermanWhetherService",
-  "device":          "Hamburg Unterdorf 1d",  
-  "timestamp":        "2017-05-09mT10:56:21.511Z",
-  "timestamp_recorde":   "2017-05-10T03:48:01.500Z",
-  "location": {
-    "lat":     40.722,
-    "lon":    -73.989
-  },
-  "license": "Apache 2.0",
-  "sensors": {
-    „uv-index“:
-    {
-      "sensor": "SuperDuperUVSensor"
-      "observation_value": 5
+    "source_id": "luftdaten_info",
+    "device": "141",
+    "timestamp": "2017-06-06T00:02:10",
+    "timestamp_record": "this is gonna be the timestamp, when the data is included into the database",
+    "location":{
+        "lat": 48.779,
+        "lon": 9.160
     },
-    „temperature“:
-    {
-      "..."
-    }
-  }
+    "licence": "gotta find out",
+    "sensors" : {
+        "temperature": {
+            "sensor": "BME280",
+            "observation_value:" : 17.62
+            },
+        "humidity": {
+            "sensor": "BME280",
+            "observation_value:" : 76.34
+            }
+    },
+    "extra":{
+        "location": "65"
+    }    
 }
 ```
 
