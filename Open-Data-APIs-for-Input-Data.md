@@ -40,23 +40,24 @@ Tier 2 fields contain the actual data, which is a array
 {
   "source_id":         "GermanWhetherService",
   "device":          "Hamburg Unterdorf 1d",  
-  "timestamp":        "2017-05-10T10:56:21.511Z",
-  "timestamp_data":   "2017-05-10T03:48:01.500Z",
+  "timestamp":        "2017-05-09mT10:56:21.511Z",
+  "timestamp_recorde":   "2017-05-10T03:48:01.500Z",
   "location": {
     "lat":     40.722,
     "lon":    -73.989
   },
   "license": "Apache 2.0",
-  "sensors": [
+  "sensors": {
+    „uv-index“:
     {
-      "sensor": "SuperDuperUVSensor",
-      "observation_type": "uv-index",
+      "sensor": "SuperDuperUVSensor"
       "observation_value": 5
     },
+    „temperature“:
     {
       "..."
     }
-  ]
+  }
 }
 ```
 
