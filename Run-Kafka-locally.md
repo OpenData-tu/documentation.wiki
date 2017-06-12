@@ -29,7 +29,7 @@ docker-machine rm default
 docker-machine create --driver virtualbox default
 ```
 
-## Set Docker machine environment variables
+## Set docker machine environment variables
 Make sure the state of your default Docker machine is `Running` otherwise you can star it like `docker-machine start`. Use `docker-machine ls` to check the state.
 
 Now we need to setup the environment variables so `docker` will not get lost. Run `docker-machine env` to see the environment variables of the current running machine. The output must look like this
@@ -44,8 +44,8 @@ export DOCKER_MACHINE_NAME="default"
 
 You can add this to your `eval $(docker-machine env)` to your what every `rc` file you have. If you are using bash this will be in `~/.bashrc` or `~/.zshrc` for Zsh. (Reload your shell)
 
-Now when you run `docker version` command you should see something like:
-```bash
+If everything went right, when you run `docker version` command you should see something like:
+```
 Client:
  Version:      17.05.0-ce
  API version:  1.29
