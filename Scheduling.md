@@ -12,14 +12,15 @@
 Within our Open Data Network one important task is, to have importing processes the are defined as ETL-processes being scheduled. This requires a standalone system component that is responsible for keeping track of all sources that are still active and need recurring importing tasks to be triggered.
 
 ## Requirements
-
+<<<< TODO >>>>>
 ### Scheduling requirements
+<<<< TODO >>>>>
 * types (interval, cronlike, weekdays etc)
 * dynamically added jobs per source
 
 
 ### Dependencies and related other system components
-
+<<<< TODO >>>>>
 
 ## Location of Scheduler
 The major design decision to be made when designing this component besides its functionality itself and the interfaces to other system components was, where it should reside. 
