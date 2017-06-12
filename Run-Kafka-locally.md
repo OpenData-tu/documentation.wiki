@@ -3,12 +3,13 @@
 Step by step manual on how to run Kafka with Docker on your Mac.
 
 ## Prerequisite
-I'll be using only `Docker Toolbox`. You can run `Docker Toolbox` and `Docker for Mac` at the same time but that probably will cause you some headache. Just remove `Docker for Mac` if you already have it installed before you start. For more information about this issue check out [this](https://docs.docker.com/docker-for-mac/docker-toolbox/).
+I'll be using only `Docker Toolbox`. You can run `Docker Toolbox` and `Docker for Mac` at the same time, but that probably will cause you some headache. Just remove `Docker for Mac` if you already have it installed before you start. For more information about this issue check out [this](https://docs.docker.com/docker-for-mac/docker-toolbox/).
 
-We will need as well to install VirtualBox `https://www.virtualbox.org/wiki/Downloads`
+You will need to install VirtualBox in case you don't have it already installed. [Download VirtualBox here](https://www.virtualbox.org/wiki/Downloads`)
+
 ## Install Docker Toolbox using Homebrew
-Just run this make 
-`brew cask install docker-toolbox`
+Just run this  
+`brew cask install docker-toolbox`.
 
 You either can download it as `pkg` (here)[https://docs.docker.com/docker-for-mac/docker-toolbox/]
 or just use Homebrew.
@@ -22,7 +23,7 @@ NAME      ACTIVE   DRIVER       STATE     URL                         SWARM   DO
 default   -        virtualbox   Running   tcp://192.168.99.102:2376           v17.05.0-ce
 ```
 
-If that wasn't the case just remove your default machine and create a new one.
+If that wasn't the case, just remove your default machine and create a new one.
 
 ```bash
 docker-machine rm default 
@@ -42,7 +43,7 @@ export DOCKER_MACHINE_NAME="default"
 # eval $(docker-machine env)
 ```
 
-You can add this to your `eval $(docker-machine env)` to your what every `rc` file you have. If you are using bash this will be in `~/.bashrc` or `~/.zshrc` for Zsh. (Reload your shell)
+You can add this to your `eval $(docker-machine env)` to your what every `rc` file you have. If you are using bash, this will be in `~/.bashrc` or `~/.zshrc` for Zsh. (Don't forget to reload your shell!)
 
 If everything went right, when you run `docker version` command you should see something like:
 ```
@@ -83,3 +84,6 @@ INFO supervisord started with pid 1
 2017-06-12 16:27:48,629 INFO success: kafka entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
 ```
 
+## Important notes
+
+It's right that your Kafka is running locally, but you can't connect to it using `localhost` or `127.0.0.1` IP. What you need is to find out what is the IP your docker-machine is using. To do that run `docker-machine ip`. That will return the IP address of the **default** Docker machine.
