@@ -87,3 +87,7 @@ INFO supervisord started with pid 1
 ## Important notes
 
 It's right that your Kafka is running locally, but you can't connect to it using `localhost` or `127.0.0.1` IP. What you need is to find out what is the IP your docker-machine is using. To do that run `docker-machine ip`. That will return the IP address of the **default** Docker machine.
+
+
+## Kafka consumer/producer code example with Ruby
+Just to give a feeling on how things work, check out this [code example](https://github.com/OpenData-tu/ruby-kafka-example)
