@@ -3,7 +3,7 @@
 Step by step manual on how to run Kafka with Docker on your Mac.
 
 ## Prerequisite
-I'll be using only `Docker Toolbox`. You can run `Docker Toolbox` and `Docker for Mac` at the same time but that probably will cause you some headache. Just remove `Docker for Mac` if you already have it installed before you start. For more information about this issue check out (this)[https://docs.docker.com/docker-for-mac/docker-toolbox/].
+I'll be using only `Docker Toolbox`. You can run `Docker Toolbox` and `Docker for Mac` at the same time but that probably will cause you some headache. Just remove `Docker for Mac` if you already have it installed before you start. For more information about this issue check out [this](https://docs.docker.com/docker-for-mac/docker-toolbox/).
 
 We will need as well to install VirtualBox `https://www.virtualbox.org/wiki/Downloads`
 ## Install Docker Toolbox using Homebrew
@@ -63,3 +63,23 @@ Server:
  OS/Arch:      linux/amd64
  Experimental: false
 ```
+
+## Run Kafka
+
+For this, I'll be using [Spotify's container for Kafka](https://github.com/spotify/docker-kafka) on Github.
+
+
+Now, to start Kafka, all that you need is to run this line:
+```bash
+docker run -p 2181:2181 -p 9092:9092 --env ADVERTISED_HOST=`docker-machine ip \`docker-machine active\`` --env ADVERTISED_PORT=9092 spotify/kafka
+```
+
+If you got a similar output that means Kafka and Zookeeper are running happily.
+```
+INFO supervisord started with pid 1
+2017-06-12 16:27:47,604 INFO spawned: 'zookeeper' with pid 7
+2017-06-12 16:27:47,605 INFO spawned: 'kafka' with pid 8
+2017-06-12 16:27:48,629 INFO success: zookeeper entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2017-06-12 16:27:48,629 INFO success: kafka entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+```
+
