@@ -90,4 +90,4 @@ It's right that your Kafka is running locally, but you can't connect to it using
 
 
 ## Kafka consumer/producer code example with Ruby
-Just to give a feeling on how things work, check out this [code example](https://github.com/OpenData-tu/ruby-kafka-example)
+Just to give a feeling on how things work, check out this [code example](https://github.com/OpenData-tu/ruby-kafka-example) written in Ruby.
