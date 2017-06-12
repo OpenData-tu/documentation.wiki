@@ -18,8 +18,8 @@ brew install caskroom/cask/docker-toolbox
 
 Now when you run `docker-machine ls` the output should be something like:
 ```bash
-NAME      ACTIVE   DRIVER       STATE     URL   SWARM   DOCKER    ERRORS
-default   -        virtualbox   Stopped                 Unknown
+NAME      ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER        ERRORS
+default   -        virtualbox   Running   tcp://192.168.99.102:2376           v17.05.0-ce
 ```
 
 If that wasn't the case just remove your default machine and create a new one.
@@ -29,3 +29,37 @@ docker-machine rm default
 docker-machine create --driver virtualbox default
 ```
 
+## Set Docker machine environment variables
+Make sure the state of your default Docker machine is `Running` otherwise you can star it like `docker-machine start`. Use `docker-machine ls` to check the state.
+
+Now we need to setup the environment variables so `docker` will not get lost. Run `docker-machine env` to see the environment variables of the current running machine. The output must look like this
+```bash
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://192.168.99.102:2376"
+export DOCKER_CERT_PATH="/Users/Amer/.docker/machine/machines/default"
+export DOCKER_MACHINE_NAME="default"
+# Run this command to configure your shell:
+# eval $(docker-machine env)
+```
+
+You can add this to your `eval $(docker-machine env)` to your what every `rc` file you have. If you are using bash this will be in `~/.bashrc` or `~/.zshrc` for Zsh. (Reload your shell)
+
+Now when you run `docker version` command you should see something like:
+```bash
+Client:
+ Version:      17.05.0-ce
+ API version:  1.29
+ Go version:   go1.7.5
+ Git commit:   89658be
+ Built:        Fri May  5 15:36:11 2017
+ OS/Arch:      darwin/amd64
+
+Server:
+ Version:      17.05.0-ce
+ API version:  1.29 (minimum version 1.12)
+ Go version:   go1.7.5
+ Git commit:   89658be
+ Built:        Thu May  4 21:43:09 2017
+ OS/Arch:      linux/amd64
+ Experimental: false
+```
