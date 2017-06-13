@@ -2,6 +2,7 @@
 
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
+| 0.3  | 2017-06-06 | Nico Tasche | updated to new dataformat version
 | pre0.3  | 2017-06-06 | Nico Tasche | already revised version of the example, rest is following next week, after my seminar presentation
 | 0.2a  | 2017-05-29 | Andres Ardila | Added comments/suggestions + minor formatting & spelling fixes to original text
 | 0.2   | 2017-05-24 |Nico Tasche | started describing datamodel for worker service  output 0.2
@@ -10,7 +11,7 @@
 
 ## 1. Preface
 
-This document describes the data format and API to be used with the Elastic search database.
+This document describes the data format which is created by the importers.
 
 ## 2. Data Model
 
@@ -21,21 +22,39 @@ Tier 1 fields are necessary for each entry in the database.
 
 |Field|Value|
 |----     |---                                                              |
-|`source_id`   | country code + name of data provider
+|`source_id`   | name of data provider, which was provided during setup process
 |`device`   | name for the device, for example name of a weather station
 |`timestamp`| time when data has been saved in this database                  |
 |`timestamp_record`| timestamp from datasource on when the measurement has been taken place
 |`location`| location as object representation lat and lon explicitly named  |
+|`sensors`    | object, containing all sensors within that device
+|`extras` | object, containing all information, the source demands necessary for one entry |
+|`height` (optional) | height in meter above sealevel                          |
 |`license`| license is mandatory, even when it is empty, ore unknown  |
 
 ### Tier 2:
-Tier 2 fields contain the actual data, which is a array
+Tier 2 fields contain a collection of measurements, each one is optional
 
+|Field|Value|
+|----     |---                                                              |
+|`temperature`    | main temperature object
+|`temperature_1`    | second temperature object
+|`humidity` | main humidity object |
+
+### Tier 3:
+Tier 3 fields contain the actual data
+
+#### Sensors
 |Field|Value|
 |----     |---                                                              |
 |`sensor`    | Sensors may be physical devices, computational methods, a laboratory setup
 |`observation_value` | value |
 |optional types| any kind of optional type like sensor quality etc. Optional types must be consistent across all data points for one data source a is defined in the meta data database|
+
+#### extras
+might contain additional information, see example.
+
+
 ```JSON
 Sample with Luftdate.info
 {
@@ -77,7 +96,7 @@ This could potentially require less transformation/integration since this format
 
 ## 3. Units
 #### General
-Units are defined in there doctype. Every dataset has to be converted to the defined Unit. If possible Si- Units are being used.
+Every dataset has to convert their units to the predefined units. If possible Si- Units are being used.
 #### Time
 > The below can be written more concisely to simply say that time must be an [ISO 8601 compliant datetime format](https://en.wikipedia.org/wiki/ISO_8601#Combined_date_and_time_representations) (preferably one with time zone information included) (AA)
 
@@ -89,79 +108,3 @@ To safe time use the following formate:
 If sufficient, `hh:mm:ss.fff` does not need to be supplied.
 
 If necessary `YYYY-MM-DDThh:mm:ss.fff+02:00` can be used, to supply time from a different timezone. This example safes the time CEST (MESZ Summertime). It is internally converted to UTC.
-
-
-# Obsolete for now:
-
-## 2. Elastic Search Data format
-
-|Field|Value|
-|----     |---                                                              |
-|Index    | country code + name of data provider                                            |
-|`doctype`  | type of data which is being saved                               |
-|`timestamp`| time when data has been saved in this database                  |
-|`timestamp_data`| timestamp from datasource                                  |
-|`provider` | name of data provider                                           |
-|`station`  | name of measurement station                                     |
-|`location` | location as object representation lat and lon explicitly named  |
-|`height` (optional) | height in meter above sealevel                          |
-|`doc_type_spec` | All doctype specific values                                |
-
-
-#### Basic elastic search document creation
-```JSON
-/index/doctype/
-{  
-  "provider":         "data_provider",
-  "station":          "data_recording_station",  
-  "timestamp":        "YYYY-MM-DDThh:mm:ss.fffZ",
-  "timestamp_data":   "YYYY-MM-DDThh:mm:ss.fffZ",
-  "location": {
-    "lat":     "float",
-    "lon":     "float"
-  }
-}
-```
-##  4. Doctypes
-### 4.1. Weather
-#### 4.1.1. Rain
-
-1. Doctype: rain
-2. Unit: mm/m^2
-3. Example:
-
-```
-TODO: Rework Example
-```
-
-Saving a unit of rain from the German weather service
-```JSON
-/de_dwd/rain
-{  
-  "provider":         "GermanWhetherService",
-  "station":          "Hamburg Unterdorf 1d",  
-  "timestamp":        "2017-05-10T10:56:21.511",
-  "timestamp_data":   "2017-05-10T3:48:01.500",
-  "location": {
-    "lat":     40.722,
-    "lon":    -73.989
-  },
-  "value": 138
-}
-```
-
-#### Example:
-```JSON
-/de_dwd/rain
-{  
-  "provider":         "GermanWhetherService",
-  "station":          "Hamburg Unterdorf 1d",  
-  "timestamp":        "2017-05-10T10:56:21.511",
-  "timestamp_data":   "2017-05-10T3:48:01.500",
-  "location": {
-    "lat":     40.722,
-    "lon":    -73.989
-  },
-  "value": 138
-}
-```
