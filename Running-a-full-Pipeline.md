@@ -1,15 +1,14 @@
 Just a starter:
 
-
-#Importer
+# Importer
 Project: WeatherDataImporter
-#Kafka
+# Kafka
 start kafka and zookeeper
-#Consumer
+# Consumer
 Project: kafkaToElasticsearchConsumer
-#Elasticsearch
+# Elasticsearch
 make docker stuff
-#Access Server
+# Access Server
 
 ```
 TODO: write a shell script
