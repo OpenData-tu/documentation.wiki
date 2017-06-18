@@ -2,7 +2,7 @@
 
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
-|0.1    | 2017-06-17 | Rohullah | Initial version|
+|0.1    | 2017-06-17 | Rohullah & Jawid | Initial version|
 
 # Weather Data Importer + Kafka Data Producer 
 
