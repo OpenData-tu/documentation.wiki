@@ -3,6 +3,7 @@
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
 |0.1    | 2017-06-17 | Rohullah & Jawid | Initial version|
+|0.1a    | 2017-06-20 | Rohullah & Jawid | Batch Job 'Steps' Part edited|
 
 # Weather Data Importer + Kafka Data Producer 
 
@@ -29,12 +30,14 @@ The data source which is used for this importer is from [luftdaten.info](http://
 - http://luftdaten.info/
 
 ## Batch Jobs
-This importer is Single 'Job' with a single 'Step' which is implemented in Spring Batch framework.
-### 1. Spring Batch 'Step'
+This importer is Single 'Job' with four 'Steps' which is implemented in Spring Batch framework.
+### 1. Spring Batch 'Steps'
 a single step for a single job in Spring Batch is contained: Read, Process, Write
   - Read: read data from the source
   - Process: in our case we have processed to change the date into ISO format
-  - Write: the importer write the data into our predefined JSON scheme
+  - Write: the importer write the data into our predefined JSON schema
+
+**Note:** we used four steps because in current data source there are sensors with different types. Each sensor type requires a schema to be created, each in an individual 'Steps'. Thus we have four steps in our Batch Job.  
 
 ### 2. Spring Cloud Task
 this feature of 'Spring' is used in our case to make the whole data import framework as micro services.  
