@@ -70,3 +70,6 @@ doctype: "messurment",
 ##### Why it is a bad idea to do it this way
 one ground rule with elastic search is it, not to allow a elasticsearch index to grow indefinitely. Because, there might be a undefined number of data sources which might want to add their data to the database.
 That in turn means it might be possible, an index grows beyond the hardware capacity of an elasticsearch node which means it has to be reindex, which is computational very expensive.
+
+##### Why do we still do it
+It is one drawback, which we will have to except due to additional requirements. It is just one drawback which we can handy by monitoring the search cluster.
