@@ -35,7 +35,7 @@ That means we are following the data structure as follows:
 ```JSON
 Sample with Luftdate.info
 index: "ambient_temperature_2017...",
-doctype: "messurment",
+doctype: "measurement",
 {
     "source_id": "luftdaten_info",
     "device": "141",
