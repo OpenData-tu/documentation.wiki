@@ -1,7 +1,8 @@
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
-| 0.2   | 2017-06-18 |Rohullah & Jawid | describing the data importer in detail
-| 0.1   | 2017-06-15 |Nico Tasche | initial Version
+| 0.3   | 2017-07-02 | Oliver Bruski | extend Kafka Part |
+| 0.2   | 2017-06-18 |Rohullah & Jawid | describing the data importer in detail |
+| 0.1   | 2017-06-15 |Nico Tasche | initial Version |
 
 Just a starter:
 
@@ -21,7 +22,13 @@ Just a starter:
 
 
 # Kafka
-start kafka and zookeeper
+Start kafka and zookeeper
+
+Run an instance on Kafka on a server with an attached persistant storage. Each importer(in Kafka terms producer) should create a topic for his source, if it does not already exist. So here we have a 1-to-1 mapping of data source and topic.
+Now we can create a Consumer that listens to a topic and reads the data from his assigned topic/source. For future development several consumers can read from a topic and write into the DB. Here we have to be aware of the synchronisation overhead not to create duplicates. This can be avoided using a predefined pattern for the id and a PUT request that will overwrite the data.
+
+This gives us a mapping of 1-to-1-to-1 (source/importer-to-topic-to-consumer)!
+
 # Consumer
 Project: kafkaToElasticsearchConsumer
 # Elasticsearch
