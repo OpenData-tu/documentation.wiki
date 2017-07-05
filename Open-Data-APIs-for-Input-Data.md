@@ -2,6 +2,7 @@
 
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
+| 0.35  | 2017-07-05 | Nico Tasche | added validation schema
 | 0.3  | 2017-06-06 | Nico Tasche | updated to new dataformat version
 | pre0.3  | 2017-06-06 | Nico Tasche | already revised version of the example, rest is following next week, after my seminar presentation
 | 0.2a  | 2017-05-29 | Andres Ardila | Added comments/suggestions + minor formatting & spelling fixes to original text
@@ -54,6 +55,71 @@ Tier 3 fields contain the actual data
 #### extras
 might contain additional information, see example.
 
+### Schema
+
+```JSON
+{
+  "title": "Data Source",
+  "description": "A Data Source for Open Sensor Data from the CP project at TU Berlin. ",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "device": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timestamp_record": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+            "exclusiveMaximum": true,
+            "exclusiveMinimum": true,
+            "maximum": 90,
+            "minimum": -90,
+        },
+        "lon": {
+          "type": "number",
+          "exclusiveMaximum": true,
+          "exclusiveMinimum": true,
+          "maximum": 180,
+          "minimum": -180,
+        }
+      },
+        "required": ["lat", "lon"]
+    },
+    "license": {
+      "type": "string"
+    },
+    "sensors": {
+      "type": "object",
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "sensor": {
+              "type": "string"
+            },          
+            "observation_value": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": ["timestamp", "timestamp_record","sensors", "location", "license"]
+}
+```
 
 ```JSON
 Sample with Luftdate.info
