@@ -4,30 +4,14 @@
 |-------|----|-----------|------------------|
 | 0.1   | 2017-06-03 | Andres Ardila | First draft|
 
-Measurements must include a unit. The following is a list of basic units from several basic dimensions that can be used as a starting point and to illustrate the concept in the documentation. It was sourced from the documentation of [OpenSensorData.net](http://opensensordata.net/), which is released under the GNU Free Documentation License.
+Units of measurement describe the magnitude of a quantity. The following is a list of basic units from several basic dimensions that can be used as a starting point and to illustrate the concept in the documentation. It was sourced from the documentation of [OpenSensorData.net](http://opensensordata.net/), which is released under the GNU Free Documentation License.
 
 |Quantity|Name|Short name, symbol|Comment|
 |---------|----------|---------|-------|
-|None|None|||
 |Time|Second|s||
-|Time|Millisecond|ms||
-|Time|Microsecond|us||
-|Time|Minute|min||
-|Time|Hour|h||
-|Time|Day|day||
-|Time|Year|year||
 |Length|Meter|m||
-|Length|Millimeter|mm||
-|Length|Centimeter|cm||
-|Length|Kilometer|km||
-|Length|Inch|in||
-|Length|Foot|ft||
-|Length|Yard|yd||
-|Length|Mile|mi||
 |Length|Lightyear|ly||
 |Mass|Gram|g||
-|Mass|Milligram|mg||
-|Mass|Kilogram|kg||
 |Mass|Ton|ton|Imperial/Long Ton|
 |Mass|Tonne|t|Metric/Short Tonne|
 |Mass|Pound|lb||
@@ -41,14 +25,7 @@ Measurements must include a unit. The following is a list of basic units from se
 |Electrical Current|Ampere|A||
 |Electromotive Force|Volt|V||
 |Area|Square Meter|m²||
-|Area|Square Millimeter|mm²||
-|Area|Square Centimeter|cm²||
-|Area|Square Kilometer|km²||
-|Area|Square Inch|in²||
-|Area|Square Foot|ft²||
-|Area|Square Mile|mi²||
 |Volume|Cubic Meter|m³||
-|Volume|Cubic Centimeter|cm³||
 |Volume|Liter|l||
 |Volume|Gallon|gal||
 |Pressure|Pascal|Pa||
