@@ -2,7 +2,7 @@
 
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
-| 0.1   | 2017-09-09 | Andres Ardila | First draft |
+| 0.1   | 2017-07-09 | Andres Ardila | First draft |
 
 # Data Importers
 
