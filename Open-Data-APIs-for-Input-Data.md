@@ -59,7 +59,7 @@ might contain additional information, see example.
 
 ```JSON
 {
-  "$schema": "http://json-schema.org/schema#"
+  "$schema": "http://json-schema.org/schema#",
   "title": "Data Source",
   "description": "A Data Source for Open Sensor Data from the CP project at TU Berlin. ",
   "type": "object",
