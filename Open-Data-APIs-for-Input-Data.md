@@ -2,7 +2,7 @@
 
 |Version|Date|Modified by|Summary of changes|
 |-------|----|-----------|------------------|
-| 0.35  | 2017-07-05 | Nico Tasche | added validation schema
+| 0.4  | 2017-07-05 | Nico Tasche | added validation schema
 | 0.3  | 2017-06-06 | Nico Tasche | updated to new dataformat version
 | pre0.3  | 2017-06-06 | Nico Tasche | already revised version of the example, rest is following next week, after my seminar presentation
 | 0.2a  | 2017-05-29 | Andres Ardila | Added comments/suggestions + minor formatting & spelling fixes to original text
@@ -59,6 +59,7 @@ might contain additional information, see example.
 
 ```JSON
 {
+  "$schema": "http://json-schema.org/schema#"
   "title": "Data Source",
   "description": "A Data Source for Open Sensor Data from the CP project at TU Berlin. ",
   "type": "object",
