@@ -6,6 +6,7 @@ Version 0.2
 | 0.1   | 2017-05-16 | Nico Tasche | Initial version
 | 0.2   | 2017-05-24 | Nico Tasche | Elastic for scale
 | 0.2a  | 2017-06-06 | Andres Ardila | Formatting |
+| 0.3   | 2017-05-24 | Nico Tasche | Time in elasticsearch
 
 # Elastic Search Good-To-Know
 This is a collection of good-to-know stuff which is specialized for the Open Data Database structure used in this project.
@@ -62,6 +63,16 @@ PUT /de_dwd1
 }
 ```
 This mapping ensures timestamps are recognized as date format and location is a geolocation point.
+
+## Time
+Time in elastic search.
+Elastic search saves all time-stamps in milliseconds since epoch time and it is interpreted as UTC. In addition the original string, which has been used to add the time is saved as well.
+
+To do a query you can use date math to do so. This means, you can use things like now-10m to indicate you want to have the time now minus 10m. 
+
+"now" is always UTC.
+
+Pure dates like 2017-07-11 are internally saved with the midnight timestamp. 2017-07-11T00:00:00:000.
 
 ## Elastic Architecture to Scale
 To make elastic search scale to infinity there are serveral aproaches
