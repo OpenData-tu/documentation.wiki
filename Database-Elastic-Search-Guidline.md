@@ -68,6 +68,8 @@ This mapping ensures timestamps are recognized as date format and location is a 
 Time in elastic search.
 Elastic search saves all time-stamps in milliseconds since epoch time and it is interpreted as UTC. In addition the original string, which has been used to add the time is saved as well.
 
+To work with global data, everything should be added according to the timezone. So if you want to add a measurement for the current German summer time, you have to add it like 2017-07-11T12:29:35+02:00.
+
 To do a query you can use date math to do so. This means, you can use things like now-10m to indicate you want to have the time now minus 10m. 
 
 "now" is always UTC.
