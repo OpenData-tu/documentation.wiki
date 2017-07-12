@@ -1,0 +1,89 @@
+# Authorship
+
+|Version|Date|Modified by|Summary of changes|
+|-------|----|-----------|------------------|
+|0.1    | 2017-07-12 | Rohullah & Jawid | Initial version|
+
+# Umweltbundesamt Air Quality Data Importer
+[Umweltbundesamt importer](https://github.com/OpenData-tu/UmweltbundesamtDeAirQualityImporter) is developed as part of the extensible ETL framework. This data importer reads data from the specific source with the format of Comma Separated Values, process the data into our own schema then writes these data into Kafka queue.
+
+**Importer Components:** this importer is composite of different components as follow:
+
+## Data source
+The datasource used for this importer is about air quality data (Current Air Data) in a daily basis from about 500 data measuring stations of the federal states and the Federal Environmental Agency in over 16 states and cities throughout Germany.
+
+**States**
+- Brandenburg
+- Berlin
+- Hesse
+- Hamburg
+- Baden-Wurttemberg
+- Bavaria
+- Bremen
+- Mecklenburg-Vorpommern
+- Lower Saxony
+- North Rhine-Westphalia
+- Rheinland-Pfalz
+- Saarlan
+- Schleswig-Holstein
+- Saxony
+- Saxony-Anhalt
+- Thuringia
+- UBA
+
+**Data Collect Stations:**
+- there are about 500 data collect stations for all above states.
+- Every station has a unique station code. <br>
+
+**Note:** the geographic location for data collect stations were not provided by the source. We managed to map all the stations with their particular geographic coordinations through Java classes statically.
+
+**Supported Data Format:** CSV <br>
+
+**Measurement Units:**
+- Fine Dust (PM10)
+- Sulfur Dioxide
+- Ozone
+- Nitrogen Dioxide
+- Carbon Monoxide
+
+**URL:** https://www.umweltbundesamt.de/
+
+
+## Batch Jobs
+This importer is Single 'Job' with five 'Steps' which is implemented in Spring Batch framework.
+
+1. Spring Batch 'Steps'
+
+a single step for a single job in Spring Batch is contained: Read, Process, Write
+
+Read: read data from the source
+Process: in our case we have processed to change the date into ISO format
+Write: the importer write the data into our predefined JSON schema
+Note: Every measurement unit had their own schema, because of that we used five steps for the every individual five measurement units. Thus we have five steps in our Batch Job.
+
+2. Spring Cloud Task
+
+this feature of 'Spring' is used in our case to make the whole data import framework as micro services.
+
+## Data Model
+in order to write the extracted data into the queue (Kafka), this importer generates the required data format with the fields of: <br>
+```
+sensor_id
+device
+timestamp
+location
+sensors
+extras
+[height]
+license
+```
+as already documented in: [Open Data APIs for Input Data](https://github.com/OpenData-tu/documentation/wiki/Open-Data-APIs-for-Input-Data)
+
+
+
+## Data Producer for Kafka Queue
+#### Kafka Producer
+
+- produces the extracted data into Kafka queue with a specified JSON schema
+- Kafka Configuration: basic properties for Kafka producer such as 'broker', 'serializer', key and value
+- Queue Topic: setting a topic with a specific name for Kafka queue
