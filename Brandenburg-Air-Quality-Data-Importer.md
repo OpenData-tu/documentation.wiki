@@ -12,10 +12,10 @@
 ## Data source
 The datasource used for this importer is about air quality data in a daily basis or max 1 hour or max 8 hour from 28 data measuring stations in Brandenburg, Germany.
 
-**Data Collect Stations:** <br>
+**Data Measuring Stations:** <br>
 there are 28 data measuring stations.
 Every station has a unique station code. <br>
-The geographic location for data collect stations were not provided by the source. We managed to map all the stations with their particular geographic coordinates through Java classes manually.
+The geographic location for data Measuring stations were not provided by the source. We managed to map all the stations with their particular geographic coordinates through Java classes manually.
 
 **Supported Data Format:** xls <br>
 
@@ -40,9 +40,9 @@ This importer is Single 'Job' with a single 'Step' which is implemented in Sprin
 
 a single step for a single job in Spring Batch is contained: Read, Process, Write
 
-Read: read data from the source <br>
-Process: in our case we have processed to change the date into ISO format <br>
-Write: the importer write the data into our predefined JSON schema <br>
+**Read:** read data from the source <br>
+**Process:** in our case we have processed to change the date into ISO format <br>
+**Write:** the importer write the data into our predefined JSON schema <br>
 
 2. Spring Cloud Task
 
