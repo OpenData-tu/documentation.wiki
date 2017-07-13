@@ -35,7 +35,7 @@ The datasource used for this importer is about air quality data (Current Air Dat
 - there are about 500 data collect stations for all above states.
 - Every station has a unique station code. <br>
 
-**Note:** the geographic location for data collect stations were not provided by the source. We managed to map all the stations with their particular geographic coordinations through Java classes statically.
+**Note:** the geographic location for data collect stations were not provided by the source. We managed to map all the stations with their particular geographic coordinates through Java classes manually.
 
 **Supported Data Format:** CSV <br>
 
@@ -46,6 +46,9 @@ The datasource used for this importer is about air quality data (Current Air Dat
 - Nitrogen Dioxide
 - Carbon Monoxide
 
+**Note:** 
+- all measurement units are in (µg/m³). 
+- Max (8h): means 8th hour maximum value of measurement units. <br>
 **URL:** https://www.umweltbundesamt.de/
 
 
@@ -79,7 +82,60 @@ license
 ```
 as already documented in: [Open Data APIs for Input Data](https://github.com/OpenData-tu/documentation/wiki/Open-Data-APIs-for-Input-Data)
 
-
+**Sample Json Schema for Fine Dust (PM10) Measurement Unit**
+```
+ {
+"source_id": "umweltbundesamt_de",
+ "device": "Elsterwerda",
+ "timestamp": "2017-07-12T22:00:00Z",
+ "location": {
+   "lat": 51.462734,
+   "lon": 13.526796
+ },
+ "license": "find out",
+ "sensors": {
+   "PM10DailyAverage": {
+     "sensor": "Particles PM10",
+     "observation_value": 11.0
+   }
+ },
+ "extra": {
+   "pollutant": "Feinstaub (PM10)",
+   "network": "BB",
+   "dataType": "Tagesmittel (1TMW)",
+   "stationCode": "DEBB007"
+ }
+} 
+```
+**Other measurements** 
+```
+ "sensors": {
+   "SO2DailyAverage": {
+     "sensor": "Sulfur Dioxide",
+     "observation_value": 1.0
+   }
+```
+```
+ "sensors": {
+   "O3Max8hAverage": {
+     "sensor": "Ozone",
+     "observation_value": 72.0
+   }
+```
+```
+ "sensors": {
+   "NO2Max1hAverage": {
+     "sensor": "Nitrogen Dioxide",
+     "observation_value": 19.0
+   }
+```
+```
+ "sensors": {
+   "COMax8hAverage": {
+     "sensor": "Carbon Monoxide",
+     "observation_value": 300.0
+   }
+```
 
 ## Data Producer for Kafka Queue
 #### Kafka Producer
