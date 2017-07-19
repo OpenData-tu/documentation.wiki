@@ -4,10 +4,10 @@
 |-------|----|-----------|------------------|
 |0.1    | 2017-06-17 | Rohullah & Jawid | Initial version|
 |0.1a    | 2017-06-20 | Rohullah & Jawid | Batch Job 'Steps' Part edited|
+|0.1b    | 2017-07-20 | Rohullah & Jawid | JSON Schema added|
+# Weather Data Importer
 
-# Weather Data Importer + Kafka Data Producer 
-
-WeatherDataImporter + Data Producer for Kafka Queue is part of our extensible ETL framework. In this importer, a specific data source is used to extract data from, process them and write them into the Kafka queue.
+WeatherDataImporter is part of our extensible ETL framework. In this importer, a specific data source is used to extract data from, process them and write them into the Kafka queue.
 
 </br></br> **Components**
 Basic Components for Weather Data Importer and Producer are the followings:
@@ -56,8 +56,45 @@ this feature of 'Spring' is used in our case to make the whole data import frame
      - temperature
      - humidity </br>
 
-as already documented in: [Open Data APIs for Input Data](https://github.com/OpenData-tu/documentation/wiki/Open-Data-APIs-for-Input-Data)
+as already documented in: [Open Data APIs for Input Data](https://github.com/OpenData-tu/documentation/wiki/Open-Data-APIs-for-Input-Data) <br>
 
+**Sample JSON Schema for Measurement Units:**
+```
+{
+  "sourceId": "luftdaten_info",
+  "device": "2036",
+  "timestamp": "2017-07-01T22:40:05.000+02:00",
+  "location": {
+    "lat": 42.657,
+    "lon": 23.349
+  },
+  "license": "find out",
+  "sensors": {
+    "pressure": {
+      "sensor": "BME280",
+      "observation_value": 94267.06
+    },
+    "altitude": {
+      "sensor": "BME280",
+      "observation_value": null
+    },
+    "pressure_sealevel": {
+      "sensor": "BME280",
+      "observation_value": null
+    },
+    "temperature": {
+      "sensor": "BME280",
+      "observation_value": 26.19
+    },
+    "humidity": {
+      "sensor": "BME280",
+      "observation_value": 49.8
+    }
+  },
+  "extra": {
+    "location": "1023"
+  }
+```
 ## Data Producer for Kafka Queue (Writing into Kafka Queue) 
   **Kafka Producer** 
   - produces the extracted data into Kafka queue with a specified JSON schema
